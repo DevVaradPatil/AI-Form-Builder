@@ -5,13 +5,6 @@
   --foreground: #171717;
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
 @media (prefers-color-scheme: dark) {
   :root {
     --background: #0a0a0a;
@@ -22,5 +15,53 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
+}
+
+/* Ensure input elements use Poppins font family */
+input, textarea, select {
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
+}
+
+/* Default input styling for unthemed inputs only */
+input:not([class*="text-"]), textarea:not([class*="text-"]), select:not([class*="text-"]) {
+  color: #111827;
+}
+
+input::placeholder, textarea::placeholder {
+  font-family: var(--font-poppins), 'Poppins', sans-serif;
+}
+
+/* Default placeholder styling for unthemed inputs only */
+input:not([class*="placeholder-"])::placeholder, textarea:not([class*="placeholder-"])::placeholder {
+  color: #6b7280;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1f5f9;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #94a3b8;
+}
+
+/* Smooth transitions */
+* {
+  transition: all 0.2s ease-in-out;
+}
+
+/* Toast animations */
+@keyframes toast-shrink {
+  from { width: 100%; }
+  to { width: 0%; }
 }
